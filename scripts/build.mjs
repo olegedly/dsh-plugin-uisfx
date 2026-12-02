@@ -20,9 +20,11 @@ const SCENARIO_IDS = [
 const json = (value) => JSON.stringify(value, null, 2)
 
 // ---------------- package.json ----------------
+// package.json is generated from this file: bump the version here, not in the
+// manifest, because `prepack` rebuilds and overwrites it.
 const packageJson = {
   name: 'dsh-plugin-uisfx',
-  version: '0.2.1',
+  version: '0.2.2',
   description: 'dsh plugin: semantic UI sound effects powered by uisfx — per-scenario cues with a settings UI',
   type: 'module',
   main: 'lib/index.js',
@@ -170,7 +172,7 @@ function isTrustedApiRequest(request, trustedHosts) {
 }
 
 export const name = "dsh-plugin-uisfx";
-export const inject = ["webServer", "webRuntime"];
+export const inject = ["webServer", "webStartup"];
 
 /** Project this entry's live Config refs into a plain preferences object. */
 function readPreferences(config) {
@@ -198,7 +200,7 @@ export function apply(ctx, config) {
     settings = child.settings;
     child.effect(() => child.settings.configure({ auto: false }, ctx.fiber));
   });
-  const trustedHosts = ctx.webRuntime.trustedHosts;
+  const trustedHosts = ctx.webStartup.trustedHosts;
   ctx.effect(() => ctx.webServer.register({
     kind: "prefix",
     path: "/uisfx/api/settings",

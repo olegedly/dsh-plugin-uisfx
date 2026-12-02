@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.2
+
+- Restore the host half on dsh 0.2.1-alpha.1 and later. The plugin injected
+  `webRuntime`, which the Web profile stopped providing in that release, so the row
+  waited on a service that never mounts and stayed `pending`: `apply()` never ran,
+  `/uisfx/api/settings` was never registered (it answered 404), and
+  `settings.configure({ auto: false })` never ran, leaving the auto-generated
+  settings page beside the plugin's own.
+- Inject `webStartup` and read `ctx.webStartup.trustedHosts`, per the shipped
+  upgrade guide (`upgrade-guide/v0.2.1-alpha.1/web-listener-trust-config`). The
+  replacement carries the same array of `--trusted-host` authorities, and the
+  request check still short-circuits loopback before consulting it.
+- Sound playback was unaffected throughout: the client half loads on its own and
+  falls back to defaults when the API fails. What was lost is persistence for
+  `taskSounds`, `clickSounds`, `attentionSounds` and the cue mapping, which travel
+  only through that API. `pack`, `volume` and `enabled` survived because the player
+  mirrors them to localStorage.
+
 ## 0.2.1
 
 - Fix task-lifecycle sounds never firing on dsh 0.2. `ctx.sessions.list` no longer

@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-uisfx",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "dsh plugin: semantic UI sound effects powered by uisfx — per-scenario cues with a settings UI",
   "type": "module",
   "main": "lib/index.js",
