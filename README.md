@@ -200,7 +200,7 @@ cd dsh-plugin-uisfx
 pnpm install
 pnpm build      # generates lib/client.js / lib/index.js
 pnpm check      # syntax checks
-pnpm test       # drives the real client bundle through a simulated dsh 0.2 turn
+pnpm test       # drives the real client bundle through a simulated dsh 0.3 turn
 ```
 
 `scripts/build.mjs` is the source of truth: it generates `package.json`, `cordis.patch.yml`, `lib/index.js`,
