@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-uisfx",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "dsh plugin: semantic UI sound effects powered by uisfx — per-scenario cues with a settings UI",
   "type": "module",
   "main": "lib/index.js",
@@ -53,18 +53,19 @@
         "@deepseek-ai/dsh-api-session-controller",
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-session-status",
         "@deepseek-ai/dsh-client-ui-settings"
       ],
       "platform": "web"
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-settings": "^0.2.0-rc.2",
+    "@deepseek-ai/dsh-settings": "^0.3.0-rc.2",
     "@deepseek-ai/schemastery": "^3.0.0",
     "cordis": "^4.0.0-rc.7"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-settings": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-settings": "0.3.0-rc.2",
     "@deepseek-ai/schemastery": "^3.18.0"
   }
 }

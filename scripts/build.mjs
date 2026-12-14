@@ -24,7 +24,7 @@ const json = (value) => JSON.stringify(value, null, 2)
 // manifest, because `prepack` rebuilds and overwrites it.
 const packageJson = {
   name: 'dsh-plugin-uisfx',
-  version: '0.2.2',
+  version: '0.2.3',
   description: 'dsh plugin: semantic UI sound effects powered by uisfx — per-scenario cues with a settings UI',
   type: 'module',
   main: 'lib/index.js',
@@ -53,18 +53,19 @@ const packageJson = {
         '@deepseek-ai/dsh-api-session-controller',
         '@deepseek-ai/dsh-client-locale',
         '@deepseek-ai/dsh-client-ui-session',
+        '@deepseek-ai/dsh-client-ui-session-status',
         '@deepseek-ai/dsh-client-ui-settings',
       ],
       platform: 'web',
     },
   },
   peerDependencies: {
-    '@deepseek-ai/dsh-settings': '^0.2.0-rc.2',
+    '@deepseek-ai/dsh-settings': '^0.3.0-rc.2',
     '@deepseek-ai/schemastery': '^3.0.0',
     'cordis': '^4.0.0-rc.7',
   },
   devDependencies: {
-    '@deepseek-ai/dsh-settings': '0.2.0-rc.2',
+    '@deepseek-ai/dsh-settings': '0.3.0-rc.2',
     '@deepseek-ai/schemastery': '^3.18.0',
   },
 }
@@ -623,6 +624,9 @@ const clientSuffix = `
 			// and moved per-session running/pending facts into uiSession:
 			//   uiSession.current        -> binding source whose value.key is the session id
 			//   uiSession.sessionStatus  -> Map<sessionId, { running, pendingInteraction, completionUnread }>
+			// Since dsh 0.2.2-rc.2 sessionStatus is the separate uiSession.sessionStatus
+			// service (provided by dsh-client-ui-session-status), so it must also be
+			// listed in exports.inject or Cordis rejects the property read.
 			let statusOff = null;
 			let currentOff = null;
 			let watchedId = null;
@@ -722,7 +726,7 @@ const clientSuffix = `
 		}
 
 		exports.apply = apply;
-		exports.inject = ["slots", "sessions", "uiSession", "locale"];
+		exports.inject = ["slots", "sessions", "uiSession", "uiSession.sessionStatus", "locale"];
 		return module.exports;
 	}
 });

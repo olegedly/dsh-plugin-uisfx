@@ -6,12 +6,12 @@
 > **Revived fork — updated for current dsh.** Upstream
 > [XanthanL/dsh-plugin-uisfx](https://github.com/XanthanL/dsh-plugin-uisfx) has been dormant since
 > 2026-08-29, and its last npm release (`0.1.1`, August 2026) targets dsh 0.1.x — current dsh refuses it.
-> This fork brings the plugin up to **dsh 0.2.0-rc.2** and is the maintained version. See [Upstream](#upstream).
+> This fork brings the plugin up to **dsh 0.3.0-rc.2** and is the maintained version. See [Upstream](#upstream).
 
 [![License](https://img.shields.io/badge/license-MIT-blue)](#license)
 [![fork of XanthanL/dsh-plugin-uisfx](https://img.shields.io/badge/fork%20of-XanthanL%2Fdsh--plugin--uisfx-6e7681)](https://github.com/XanthanL/dsh-plugin-uisfx)
 [![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-7c3aed)](https://github.com/topics/dsh-plugin)
-[![dsh](https://img.shields.io/badge/dsh-0.2.0--rc.2-2563eb)](https://github.com/deepseek-ai)
+[![dsh](https://img.shields.io/badge/dsh-0.3.0--rc.2-2563eb)](https://github.com/deepseek-ai)
 [![uisfx](https://img.shields.io/badge/powered%20by-uisfx%200.4.0-f97316)](https://uisfx.com)
 
 ---
@@ -53,7 +53,7 @@ dsh plugin --profile web add github:olegedly/dsh-plugin-uisfx#<commit-sha>
 
 Then open **Settings → Sound Effects**.
 
-> Requires dsh `0.2.0-rc.2` (the current release).
+> Requires dsh `0.3.0-rc.2` (the current release).
 >
 > ⚠️ Do not install the npm package `dsh-plugin-uisfx` on dsh 0.2. Its newest version is `0.1.1` from
 > August 2026, it targets dsh 0.1.x, and dsh rejects it on compatibility grounds before installing.
@@ -248,6 +248,8 @@ This fork is the continuation of that work:
 |---|---|
 | `0.2.0` | Ported to the dsh 0.2 settings model and client injects |
 | `0.2.1` | Fixed the task-lifecycle watcher, which had gone silent on dsh 0.2 |
+| `0.2.2` | Restored the host half on dsh 0.2.1-alpha.1+ (`webStartup` replaces `webRuntime`) |
+| `0.2.3` | Declared dsh 0.3 support and injected the `uiSession.sessionStatus` sub-service |
 
 Details are in [CHANGELOG.md](CHANGELOG.md). Upstream is kept as a git remote for reference:
 
@@ -273,4 +275,3 @@ Because upstream is dormant, please file issues and pull requests **here** rathe
 ---
 
 If this plugin saves you from staring at the screen waiting for a task, give it a ⭐.
-

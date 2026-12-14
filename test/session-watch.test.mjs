@@ -114,9 +114,10 @@ function mountPlugin() {
   }
 }
 
-test('plugin injects the uiSession service that owns the current session', () => {
+test('plugin injects the uiSession services that own the current session and its status', () => {
   const { mod } = mountPlugin()
   assert.ok(mod.inject.includes('uiSession'), `inject should include uiSession, got ${JSON.stringify(mod.inject)}`)
+  assert.ok(mod.inject.includes('uiSession.sessionStatus'), `inject should include uiSession.sessionStatus, got ${JSON.stringify(mod.inject)}`)
 })
 
 test('a running turn emits task.start and completion emits task.success', async () => {

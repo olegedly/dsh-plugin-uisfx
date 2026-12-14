@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.3
+
+- Declare compatibility with dsh 0.3: the `@deepseek-ai/dsh-settings` peer range
+  moves from `^0.2.0-rc.2` to `^0.3.0-rc.2`. The Host half's API
+  (`settings.configure`, `settings.update`, `webServer.register`,
+  `webStartup.trustedHosts`) is unchanged in 0.3.0-rc.2.
+- Inject `uiSession.sessionStatus` and list
+  `@deepseek-ai/dsh-client-ui-session-status` in `dsh.client.inject`. Since dsh
+  0.2.2-rc.2 the status table is a separate service below `ctx.uiSession`;
+  reading it without the injection throws and aborts the client plugin, which
+  would also take down click sounds and the settings section.
+
 ## 0.2.2
 
 - Restore the host half on dsh 0.2.1-alpha.1 and later. The plugin injected
