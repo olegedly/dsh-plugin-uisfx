@@ -120,7 +120,7 @@ Preview every pack: https://uisfx.com
 | Setting | Default | Description |
 |---|---|---|
 | `enabled` | `true` | Master switch |
-| `volume` | `0.55` | Volume 0-1 |
+| `volume` | `0.55` | Master volume 0-1 (100% is loudest) |
 | `pack` | `zen` | Global sound pack |
 | `taskSounds` | `true` | Task sounds |
 | `clickSounds` | `true` | Button sounds |
@@ -250,6 +250,7 @@ This fork is the continuation of that work:
 | `0.2.1` | Fixed the task-lifecycle watcher, which had gone silent on dsh 0.2 |
 | `0.2.2` | Restored the host half on dsh 0.2.1-alpha.1+ (`webStartup` replaces `webRuntime`) |
 | `0.2.3` | Declared dsh 0.3 support and injected the `uiSession.sessionStatus` sub-service |
+| `0.2.4` | Fixed the volume slider being multiplied by uisfx's per-cue `defaultVolume`; 100% is now loud |
 
 Details are in [CHANGELOG.md](CHANGELOG.md). Upstream is kept as a git remote for reference:
 

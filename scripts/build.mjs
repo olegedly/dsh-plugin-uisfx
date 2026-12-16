@@ -24,7 +24,7 @@ const json = (value) => JSON.stringify(value, null, 2)
 // manifest, because `prepack` rebuilds and overwrites it.
 const packageJson = {
   name: 'dsh-plugin-uisfx',
-  version: '0.2.3',
+  version: '0.2.4',
   description: 'dsh plugin: semantic UI sound effects powered by uisfx — per-scenario cues with a settings UI',
   type: 'module',
   main: 'lib/index.js',
@@ -539,9 +539,14 @@ const clientSuffix = `
 				try { return tBound(key); } catch { return zh[key] ?? en[key] ?? key; }
 			};
 
+			// uisfx applies its own per-cue defaultVolume (0.065-0.26) on top of this
+			// plugin's master volume. That stacking left the turn-completion cue peaking
+			// around -29 dBFS at the default 55% volume, effectively inaudible. Play at
+			// unity voice gain so the plugin's volume slider is the only gain control.
+			const VOICE_VOLUME = 1;
 			function playCue(cue) {
 				if (!prefs.enabled || typeof cue !== "string" || !te.includes(cue)) return null;
-				try { return ensurePlayer().play(cue); } catch { return null; }
+				try { return ensurePlayer().play(cue, { volume: VOICE_VOLUME }); } catch { return null; }
 			}
 			function gate(scenario) {
 				if (scenario.startsWith("task.")) return prefs.taskSounds;
@@ -560,7 +565,7 @@ const clientSuffix = `
 				playCue,
 				preview: (cue) => {
 					if (prefs.enabled) {
-						try { ensurePlayer().play(cue); } catch {}
+						try { ensurePlayer().play(cue, { volume: VOICE_VOLUME }); } catch {}
 					}
 				},
 				setEnabled: (enabled) => {

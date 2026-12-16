@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.4
+
+- Fix task completion (and every other cue) being far too quiet. uisfx applies
+  its own per-cue `defaultVolume` (0.065-0.26) *on top of* this plugin's master
+  volume. At the default 55% the `task.success` cue peaked at about -29 dBFS,
+  which is effectively inaudible on laptop speakers. The client now plays cues
+  at unity voice gain (`{ volume: 1 }`), so the plugin's volume slider is the
+  only gain control; 100% now reaches the full normalized cue level instead of
+  roughly -24 dBFS. Preview buttons use the same gain as live playback.
+- Add `test/volume.test.mjs`, a fake-AudioContext regression test asserting
+  task completion is played without the per-cue `defaultVolume` multiplier.
+
 ## 0.2.3
 
 - Declare compatibility with dsh 0.3: the `@deepseek-ai/dsh-settings` peer range
